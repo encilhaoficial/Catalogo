@@ -40,8 +40,8 @@
             <p>Navegue pelas categorias e toque na foto para ver mais imagens.</p>
           </li>
           <li>
-            <h3>Chame no WhatsApp</h3>
-            <p>O botão de cada peça já envia o nome dela na mensagem.</p>
+            <h3>Monte seu pedido</h3>
+            <p>Adicione as peças ao carrinho e revise a lista antes de enviar.</p>
           </li>
           <li>
             <h3>Combine a encomenda</h3>
@@ -60,7 +60,20 @@
       </nav>
     </footer>
 
-    <a class="fab" id="whatsapp" href="#" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+    <button class="fab carrinho-fab" id="abrir-carrinho" type="button" aria-label="Abrir carrinho">
+      Carrinho <span id="contador-carrinho" aria-live="polite">0</span>
+    </button>
+    <a class="fab whatsapp-fab" id="whatsapp" href="#" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+
+    <div class="carrinho-overlay" id="carrinho-overlay" hidden></div>
+    <aside class="carrinho-drawer" id="carrinho-drawer" aria-labelledby="carrinho-titulo" aria-hidden="true">
+      <div class="carrinho-cabecalho">
+        <h2 id="carrinho-titulo">Meu carrinho</h2>
+        <button id="fechar-carrinho" type="button" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="carrinho-itens" id="carrinho-itens"></div>
+      <div class="carrinho-rodape" id="carrinho-rodape"></div>
+    </aside>
 
     <script type="module" src="js/main.js"></script>
   </body>

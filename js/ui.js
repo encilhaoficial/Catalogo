@@ -250,7 +250,7 @@ function criarPreco(produtos) {
   return lista;
 }
 
-function criarCard(produtos) {
+function criarCard(produtos, aoAdicionar) {
   const produto = produtos[0];
   const titulo = produtos.length > 1
     ? produto.nome.replace(/\s*[\[(]?\s*cor[\s-]+.*$/i, "").trim()
@@ -258,17 +258,37 @@ function criarCard(produtos) {
   const card = criar("article", "card");
   const corpo = criar("div", "card-corpo");
 
-  const botao = criar("a", "btn", "Pedir pelo WhatsApp");
-  const mensagem = produtos.length > 1
-    ? `Olá! Vi no catálogo: ${titulo} (cores: ${produtos.map(nomeDaCor).join(", ")}) e quero saber mais.`
-    : `Olá! Vi no catálogo: ${produto.nome} e quero saber mais.`;
-  botao.href = linkWhatsApp(mensagem);
-
   const botaoNome = criar("button", "card-nome", titulo);
   botaoNome.type = "button";
   botaoNome.addEventListener("click", () => abrirGaleria(produtos, botaoNome));
 
-  corpo.append(botaoNome, criarPreco(produtos), botao);
+  corpo.append(botaoNome, criarPreco(produtos));
+
+  if (typeof aoAdicionar === "function") {
+    let selecionado = produtos[0];
+    if (produtos.length > 1) {
+      const seletor = criar("select", "card-variacao");
+      seletor.setAttribute("aria-label", `Escolher cor de ${titulo}`);
+      produtos.forEach((item) => {
+        const opcao = criar("option", "", nomeDaCor(item));
+        opcao.value = item.slug;
+        seletor.append(opcao);
+      });
+      seletor.addEventListener("change", () => {
+        selecionado = produtos.find((item) => item.slug === seletor.value) ?? produtos[0];
+      });
+      corpo.append(seletor);
+    }
+    const adicionar = criar("button", "btn btn-adicionar", "Adicionar ao carrinho");
+    adicionar.type = "button";
+    adicionar.addEventListener("click", () => {
+      aoAdicionar(selecionado);
+      adicionar.textContent = "Adicionado!";
+      window.setTimeout(() => { adicionar.textContent = "Adicionar ao carrinho"; }, 900);
+    });
+    corpo.append(adicionar);
+  }
+
   card.append(criarFoto(produtos), corpo);
   return card;
 }
@@ -297,7 +317,7 @@ export function filtrarProdutos(produtos, categoria, busca) {
   return produtos.filter((p) => p.categoria === categoria);
 }
 
-export function desenharProdutos(container, lista, buscando) {
+export function desenharProdutos(container, lista, buscando, aoAdicionar) {
   if (!lista.length) {
     const aviso = criar("p", "vazio");
     aviso.append(buscando ? "Nada encontrado. " : "Esta linha está sendo atualizada. ");
@@ -307,5 +327,6 @@ export function desenharProdutos(container, lista, buscando) {
     container.replaceChildren(aviso);
     return;
   }
-  container.replaceChildren(...agruparProdutos(lista).map(criarCard));
+  container.replaceChildren(...agruparProdutos(lista).map((produtos) =>
+    criarCard(produtos, aoAdicionar)));
 }

@@ -6,6 +6,7 @@ import {
   filtrarProdutos,
   linkWhatsApp,
 } from "./ui.js";
+import { criarCarrinho } from "./carrinho.js";
 
 const els = {
   categorias: document.getElementById("categorias"),
@@ -18,6 +19,7 @@ const els = {
 };
 
 const estado = { produtos: [], categorias: [], categoria: "" };
+const carrinho = criarCarrinho();
 
 function atualizar() {
   const busca = els.busca.value.trim();
@@ -35,7 +37,7 @@ function atualizar() {
     atualizar();
     window.scrollTo(0, 0);
   });
-  desenharProdutos(els.produtos, lista, Boolean(busca));
+  desenharProdutos(els.produtos, lista, Boolean(busca), carrinho.adicionar);
 }
 
 async function iniciar() {

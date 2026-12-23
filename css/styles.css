@@ -650,13 +650,258 @@ footer p {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
+.carrinho-fab {
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  background: var(--whatsapp);
+  cursor: pointer;
+}
+
+.carrinho-fab span {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--whatsapp);
+  font: 700 13px/22px "Oswald", sans-serif;
+}
+
+.whatsapp-fab {
+  background: var(--whatsapp);
+}
+
 .fab:hover {
   background: var(--whatsapp-hover);
+}
+
+.carrinho-fab:hover,
+.carrinho-fab:focus-visible {
+  background: var(--madeira-escura);
+  color: #fff;
+}
+
+.carrinho-fab:hover span,
+.carrinho-fab:focus-visible span {
+  color: var(--madeira-escura);
 }
 
 .fab:focus-visible {
   outline: 3px solid var(--texto);
   outline-offset: 3px;
+}
+
+.carrinho-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: rgba(20, 8, 3, 0.55);
+}
+
+.carrinho-drawer {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 92vw);
+  height: 100dvh;
+  transform: translateX(100%);
+  background: var(--card);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s ease;
+}
+
+.carrinho-drawer.aberto {
+  transform: translateX(0);
+}
+
+body.carrinho-aberto {
+  overflow: hidden;
+}
+
+.carrinho-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 10px 14px 10px 18px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.carrinho-cabecalho h2 {
+  margin: 0;
+  font-size: 26px;
+  text-transform: none;
+}
+
+.carrinho-cabecalho button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carrinho-itens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+}
+
+.carrinho-vazio {
+  padding: 24px 4px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.carrinho-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.carrinho-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 15px;
+}
+
+.carrinho-item-info span {
+  color: var(--texto-suave);
+}
+
+.carrinho-controles {
+  display: grid;
+  grid-template-columns: 36px 28px 36px;
+  align-items: center;
+  justify-items: center;
+  align-self: start;
+}
+
+.carrinho-controles button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--linha);
+  background: var(--card);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.carrinho-controles .carrinho-remover {
+  grid-column: 1 / -1;
+  width: auto;
+  height: 32px;
+  margin-top: 6px;
+  border: 0;
+  color: var(--texto-suave);
+  text-decoration: underline;
+}
+
+.carrinho-rodape {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--linha);
+  background: var(--card);
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+.carrinho-subtotal {
+  display: flex;
+  justify-content: space-between;
+  font: 500 18px "Oswald", sans-serif;
+}
+
+.carrinho-subtotal strong {
+  color: var(--preco);
+  font-size: 22px;
+}
+
+.carrinho-frete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px 0 2px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.carrinho-frete-ajuda {
+  display: inline-grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 14px/1 "Lora", serif;
+  cursor: help;
+}
+
+.carrinho-cep {
+  display: grid;
+  gap: 5px;
+}
+
+.carrinho-cep label {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.carrinho-cep input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--linha);
+  border-radius: 0;
+  background: #fffaf1;
+  color: #3b1a0c;
+  padding: 9px 10px;
+  font: 500 16px "Lora", serif;
+}
+
+.carrinho-cep input:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.carrinho-whatsapp {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: var(--whatsapp);
+  color: #fff;
+}
+
+.carrinho-whatsapp:hover,
+.carrinho-whatsapp:focus-visible {
+  background: var(--whatsapp-hover);
+  color: #fff;
+}
+
+.card-variacao {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--linha);
+  background: var(--card);
+  color: var(--texto);
+  padding: 8px;
+  font: 500 14px "Lora", serif;
+}
+
+.btn-adicionar {
+  width: 100%;
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {

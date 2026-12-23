@@ -53,9 +53,9 @@ export function linhasParaProdutos(linhas) {
   const iFoto = cabecalho.findIndex((c) => ["foto", "fotos"].includes(normalizar(c)));
   const iNoCatalogo = coluna("no catalogo");
 
-  if (iProduto < 0 || iCategoria < 0 || iPreco < 0 || iNoCatalogo < 0) {
+  if (iProduto < 0 || iCategoria < 0 || iPreco < 0) {
     throw new Error(
-      'A planilha precisa ter as colunas Produto, Categoria, Preço e "No Catálogo".',
+      'A planilha precisa ter as colunas Produto, Categoria e Preço.',
     );
   }
 
@@ -65,7 +65,7 @@ export function linhasParaProdutos(linhas) {
       categoria: (l[iCategoria] ?? "").trim() || "Outros",
       preco: paraNumero(l[iPreco]),
       foto: iFoto >= 0 ? (l[iFoto] ?? "").trim() : "",
-      noCatalogo: normalizar(l[iNoCatalogo]) === "sim",
+      noCatalogo: iNoCatalogo < 0 || normalizar(l[iNoCatalogo]) === "sim",
     }))
     .filter((p) => p.nome && p.noCatalogo)
     .map((p) => ({ ...p, slug: paraSlug(p.nome) }));
