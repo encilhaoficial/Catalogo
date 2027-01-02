@@ -120,7 +120,7 @@ export function criarCarrinho() {
       const preco = document.createElement("span");
       preco.textContent = item.preco === null
         ? CONFIG.textoSemPreco
-        : formatoMoeda.format(item.preco);
+        : `${item.precoAPartir ? "A partir de " : ""}${formatoMoeda.format(item.preco)}`;
       info.append(nome, preco);
 
       const controles = document.createElement("div");
@@ -150,7 +150,9 @@ export function criarCarrinho() {
     });
     itensContainer.replaceChildren(...linhas);
 
-    const temOrcamento = itens.some((item) => item.preco === null);
+    const temOrcamento = itens.some((item) =>
+      item.preco === null || item.precoAPartir
+    );
     const mensagem = criarMensagem(temOrcamento);
     const botaoWhatsApp = document.createElement("a");
     botaoWhatsApp.className = "btn carrinho-whatsapp";
@@ -236,13 +238,19 @@ export function criarCarrinho() {
 
   function adicionar(produto) {
     const existente = itens.find((item) => item.slug === produto.slug);
-    if (existente) existente.quantidade += 1;
-    else itens.push({
-      slug: produto.slug,
-      nome: produto.nome,
-      preco: produto.preco,
-      quantidade: 1,
-    });
+    if (existente) {
+      existente.quantidade += 1;
+      existente.preco = produto.preco;
+      existente.precoAPartir = produto.precoAPartir;
+    } else {
+      itens.push({
+        slug: produto.slug,
+        nome: produto.nome,
+        preco: produto.preco,
+        precoAPartir: produto.precoAPartir,
+        quantidade: 1,
+      });
+    }
     salvar();
     renderizar();
   }

@@ -60,13 +60,17 @@ export function linhasParaProdutos(linhas) {
   }
 
   return dados
-    .map((l) => ({
-      nome: (l[iProduto] ?? "").trim(),
-      categoria: (l[iCategoria] ?? "").trim() || "Outros",
-      preco: paraNumero(l[iPreco]),
-      foto: iFoto >= 0 ? (l[iFoto] ?? "").trim() : "",
-      noCatalogo: iNoCatalogo < 0 || normalizar(l[iNoCatalogo]) === "sim",
-    }))
+    .map((l) => {
+      const precoOriginal = l[iPreco] ?? "";
+      return {
+        nome: (l[iProduto] ?? "").trim(),
+        categoria: (l[iCategoria] ?? "").trim() || "Outros",
+        preco: paraNumero(precoOriginal),
+        precoAPartir: /^\s*a\s+partir\s+de\b/i.test(precoOriginal),
+        foto: iFoto >= 0 ? (l[iFoto] ?? "").trim() : "",
+        noCatalogo: iNoCatalogo < 0 || normalizar(l[iNoCatalogo]) === "sim",
+      };
+    })
     .filter((p) => p.nome && p.noCatalogo)
     .map((p) => ({ ...p, slug: paraSlug(p.nome) }));
 }
@@ -79,7 +83,7 @@ async function baixarTexto(url) {
 
 function urlDaPlanilha() {
   const { id, aba } = CONFIG.planilha;
-  return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(aba)}`;
+  return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&sheet=${encodeURIComponent(aba)}`;
 }
 
 // Tenta a planilha do Drive e, se não der, usa o arquivo local.

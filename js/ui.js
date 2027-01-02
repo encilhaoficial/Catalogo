@@ -226,25 +226,33 @@ export function contarCards(produtos) {
   return agruparProdutos(produtos).length;
 }
 
+function formatarPreco(produto) {
+  if (produto.preco === null) return CONFIG.textoSemPreco;
+  const preco = formatoMoeda.format(produto.preco);
+  return produto.precoAPartir ? `A partir de ${preco}` : preco;
+}
+
 function criarPreco(produtos) {
-  const precos = new Set(produtos.map((produto) => produto.preco));
+  const precos = new Set(
+    produtos.map((produto) => `${produto.preco}:${produto.precoAPartir}`),
+  );
   if (precos.size === 1) {
-    const preco = produtos[0].preco;
-    const temPreco = preco !== null;
+    const produto = produtos[0];
+    const temPreco = produto.preco !== null;
     return criar(
       "div",
       temPreco ? "card-preco" : "card-preco sem-preco",
-      temPreco ? formatoMoeda.format(preco) : CONFIG.textoSemPreco,
+      formatarPreco(produto),
     );
   }
 
   const lista = criar("div", "card-precos-variacoes");
   produtos.forEach((produto) => {
     const linha = criar("div", "card-preco-variacao");
-    const preco = produto.preco === null
-      ? CONFIG.textoSemPreco
-      : formatoMoeda.format(produto.preco);
-    linha.append(criar("span", "", nomeDaCor(produto)), criar("strong", "", preco));
+    linha.append(
+      criar("span", "", nomeDaCor(produto)),
+      criar("strong", "", formatarPreco(produto)),
+    );
     lista.append(linha);
   });
   return lista;
