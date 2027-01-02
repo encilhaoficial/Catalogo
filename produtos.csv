@@ -2,7 +2,7 @@ Produto,Categoria,Preço,No Catálogo,Fotos
 Bainha de Faca de Couro,Couro,"A partir de R$280,00",Sim,bainha-de-faca-de-couro
 Bainha de Tesoura,Produtos,,Não,bainha-de-tesoura
 Barbela,Outros,"R$ 30,00",Sim,barbela
-Barbicacho de Couro para Chapéu.,,"R$ 250,00",,barbicacho-de-couro-para-chapeu
+Barbicacho de Couro para Chapéu,Couro,"R$ 250,00",Sim,barbicacho-de-couro-para-chapeu
 Biqueira,Produtos,,Não,biqueira
 Bocal de Piola Estreito,Bocais,"R$ 60,00",Sim,bocal-de-piola-estreito
 Bocal de Piola Largo,Bocais,",",não,bocal-de-piola-largo
@@ -42,8 +42,8 @@ Buçal Headstall (Freio + Rédea + Cabresto),Buçais,"R$ 375,00",Sim,bucal-heads
 Buçal Herança,Buçais,"R$ 290,00",Não,bucal-heranca
 Buçal Mascarado,Buçais,,Não,bucal-mascarado
 Buçal Monarca,Buçais,"R$ 310,00",Sim,bucal-monarca
-Buçal Muar,Buçais,,Sim,bucal-muar|bucal-muar-1
-Buçal - Muar,Traias de Mula,,Sim,bucal-muar-1
+Buçal Muar,Buçais,"R$ 365,00",Sim,bucal-muar|bucal-muar-1
+Buçal - Muar,Traias de Mula,"R$ 365,00",Sim,bucal-muar-1
 Buçal Oito Torcido,Buçais,,não,bucal-oito-torcido
 Buçal Orvalho,Buçais,"R$ 310,00",Sim,bucal-orvalho
 Buçal Ossobuco,Buçais,,Não,bucal-ossobuco
@@ -82,16 +82,16 @@ Buçal Tradicional X,Buçais,"R$ 300,00",Sim,bucal-tradicional-x
 Buçal Tradicional X (Torcido),Buçais,,Não,bucal-tradicional-x-torcido
 Buçal Tradicional X (Trança 13),Buçais,",",não,bucal-tradicional-x-tranca-13
 Buçal Tradicional X (Trança 16),Buçais,"R$ 315,00",Sim,bucal-tradicional-x-tranca-16
-Buçal Tradicional X (Trança 8),Buçais,"R$ 290,00",Não,bucal-tradicional-x-tranca-8
+Buçal Tradicional X (Trança 8),Buçais,"R$ 290,00",Sim,bucal-tradicional-x-tranca-8
 Buçal Trança 8 Com Girador,Buçais,"R$ 300,00",Sim,bucal-tranca-8-com-girador
 Buçal Tribo,Buçais,"R$ 325,00",Sim,bucal-tribo
 Buçal Tribo (Trança 12 Redonda),Buçais,"R$ 330,00",Sim,bucal-tribo-tranca-12-redonda
 Buçal Uruguaya,Buçais,"R$ 325,00",Sim,bucal-uruguaya
 Buçal Vaqueiro,Buçais,,Não,bucal-vaqueiro
 Conjunto Colorido,Cabeçadas e Rédeas,,Sim,conjunto-colorido-1|conjunto-colorido-2|conjunto-colorido-3
-Traia de Mula,Traias de Mula,,Sim,traia-de-mula|traia-de-mula-1|traia-de-mula-2
+Traia de Mula,Traias de Mula,"R$ 1.450,00",Sim,traia-de-mula|traia-de-mula-1|traia-de-mula-2
 Traia Argolada,Traias de Mula,,Sim,traia-argolada
-Traia de Mula Colorida,Traias de Mula,,Sim,traia-de-mula-colorida|traia-de-mula-colorida-1|traia-de-mula-colorida-2|traia-de-mula-colorida-3
+Traia de Mula Colorida,Traias de Mula,"R$ 850,00",Sim,traia-de-mula-colorida|traia-de-mula-colorida-1|traia-de-mula-colorida-2|traia-de-mula-colorida-3
 Cabeçada de Freio 1 Orelha,Cabeçadas e Rédeas,,Não,cabecada-de-freio-1-orelha
 Cabeçada de Freio 8x9 Marrom,Cabeçadas e Rédeas,"R$ 230,00",Não,Não
 Cabeçada de Freio Argentina,Cabeçadas e Rédeas,,Não,cabecada-de-freio-argentina
@@ -101,7 +101,7 @@ Cabeçada de Freio com Pescoceira,Cabeçadas e Rédeas,"R$ 430,00",Sim,cabecada-
 Cabeçada de Freio com Rédeas Abertas,Cabeçadas e Rédeas,,Não,cabecada-de-freio-com-redeas-abertas
 Cabeçada de Freio com Rédeas Fechadas,Cabeçadas e Rédeas,,Não,cabecada-de-freio-com-redeas-fechadas
 Cabeçada de Freio com Rédeas Torcidas,Cabeçadas e Rédeas,,Não,cabecada-de-freio-com-redeas-torcidas
-Cabeçada de Freio de Couro Duplo,Couro,,Sim,cabecada-de-freio-de-couro-duplo
+Cabeçada de Freio de Couro Duplo + Par de Rédeas,Couro,"R$ 650,00",Sim,cabecada-de-freio-de-couro-duplo
 Cabeçada De Freio - Muar,Traias de Mula,,Sim,cabecada-de-freio-muar-1|cabecada-de-freio-muar-3|cabecada-de-freio-muar-5|cabecada-de-freio-muar-6
 Cabeçada de Freio + Rédeas Trança de 9,Cabeçadas e Rédeas,"R$ 230,00",Sim,cabecada-de-freio-redeas-tranca-de-9
 Cabeçada de Freio com par de rédeas - Muar,Traias de Mula,,Sim,cabecada-de-freio-com-par-de-redeas-muar|cabecada-de-freio-com-par-de-redeas-muar-1
@@ -127,7 +127,7 @@ Cabeçada Esterilla,Cabeçadas e Rédeas,,Não,cabecada-esterilla
 Cabeçada Esterilla com Regulagem (1 Orelha),Cabeçadas e Rédeas,"R$ 115,00",Sim,cabecada-esterilla-com-regulagem-1-orelha
 Cabeçada Lua e Terra com Peiteira,Cabeçadas e Rédeas,"R$ 495,00",Sim,cabecada-lua-terra-com-peiteira
 Cabeçada Lua e Terra com Rédea Fechada,Cabeçadas e Rédeas,"R$ 280,00",Sim,cabecada-lua-terra-com-redea-fechada
-Cabeçada Lua e Terra Azul,Cabeçadas e Rédeas,,Sim,cabecada-lua-terra-azul
+Cabeçada Lua e Terra Azul,Cabeçadas e Rédeas,"R$ 280,00",Sim,cabecada-lua-terra-azul
 Cabeçada Lua e Terra,Cabeçadas e Rédeas,"R$ 280,00",Sim,cabecada-lua-e-terra
 Cabeçada Monarca,Cabeçadas e Rédeas,,Não,cabecada-monarca
 Cabeçada Pátria,Cabeçadas e Rédeas,,Não,cabecada-patria
@@ -143,8 +143,8 @@ Cabresto para Ovino,Produtos,"R$ 80,00",Sim,cabresto-para-ovino
 Chaveiro Boleadeira,Chaveiros,"R$ 50,00",Sim,chaveiro-boleadeira
 Chaveiro Rabo de Tatu,Chaveiros,"R$ 50,00",Sim,chaveiro-rabo-de-tatu
 Chaveiro Maneia,Chaveiros,"R$ 50,00",Sim,chaveiro-maneia
-Chaveiro Trançado de Couro Cru,Chaveiros,,Sim,chaveiro-trancado-de-couro
-Chaveiro de Tala de Couro Cru,Chaveiros,,Sim,chaveiro-de-tala-de-couro
+Chaveiro Trançado de Couro Cru,Chaveiros,"R$ 150,00",Sim,chaveiro-trancado-de-couro
+Chaveiro de Tala de Couro Cru,Chaveiros,"R$ 100,00",Sim,chaveiro-de-tala-de-couro
 Chaveiro Trançado Corda (Unitário),Chaveiros,"R$ 50,00",Sim,chaveiro-trancado-1|chaveiro-trancado-2|chaveiro-trancado-3
 Chibata 2 Cores (Unitário),Relhos e Mangos,"R$ 135,00",Sim,chibata-2-cores-unitario
 Cinto de Couro Cru,Couro,,Sim,cinto-de-couro-cru
@@ -195,7 +195,7 @@ Peitoral Torcida,Peitorais,,não,peitoral-torcida
 Peitoral Trança De 9 Double,Peitorais,"R$ 220,00",Não,peitoral-tranca-de-9-double
 Peitoral Esterilla,Peitorais,"R$ 150,00",Sim,peitoral-esterilla|peitoral-esterilla-2
 Piola,Relhos e Mangos,"R$ 170,00",Sim,piola
-Presilha para Laço,Produtos,,Sim,presilha-para-laco
+Presilha Ligeira para Laço,Produtos,"R$ 50,00",Sim,presilha-ligeira-para-laco|presilha-ligeira-para-laco-1
 Rebenque de Couro,Couro,"R$ 650,00",Sim,rebenque-de-couro|rebenque-de-couro-2|rebenque-de-couro-3
 Rabicho,Produtos,,Não,rabicho
 Rabicho Esterilla,Produtos,,Não,rabicho-esterilla
